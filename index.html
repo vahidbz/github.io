@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#F1F2F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080C18" media="(prefers-color-scheme: dark)">
 <title>Vahid Bazargan — Product designer</title>
+<meta name="claude:search" content="A bilingual English and Persian portfolio site for a senior product designer. Visitors browse case studies, a Mobbin-style UI gallery of phone and web screens, work history and an about page. The hero pairs a large headline with a shuffling deck of project cards.">
 <meta name="description" content="Senior product designer in fintech and insurtech: conversion, research and design systems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -737,6 +738,33 @@ html[lang="fa"] .sl-t{letter-spacing:0}
 .sh-front.logo img[alt="Airbnb"],.sh-front.logo img[alt="Lemonade"],.sh-front.logo img[alt="Revolut"],.sh-front.logo img[alt="Duolingo"]{width:78%;height:78%}
 .ab-cta a{display:inline-flex;align-items:center;gap:8px}.cta-ic{display:grid;place-items:center;width:.9em;height:.9em;color:currentColor;flex:none}.cta-ic svg{width:100%;height:100%;stroke-width:1.8;transition:transform .3s}.ab-cta a:hover .cta-ic svg{transform:translateX(3px)}html[dir="rtl"] .cta-ic svg{transform:scaleX(-1)}html[dir="rtl"] .ab-cta a:hover .cta-ic svg{transform:scaleX(-1) translateX(3px)}
 .t-nw{white-space:nowrap}.t-ic{display:inline-flex;vertical-align:-.1em;margin-inline-start:8px;transition:color .25s}.t-ic svg{width:.72em;height:.72em;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.row:hover .t-ic,.row:focus-visible .t-ic{color:var(--accent-text)}.row:hover .t-ic svg,.row:focus-visible .t-ic svg{transform:translateX(6px)}html[dir="rtl"] .t-ic svg{transform:scaleX(-1)}html[dir="rtl"] .row:hover .t-ic svg,html[dir="rtl"] .row:focus-visible .t-ic svg{transform:scaleX(-1) translateX(6px)}
+
+/* hero showcase — a deck of work that shuffles */
+.showcase{--sc-w:clamp(210px,19vw,290px);position:relative;width:var(--sc-w);justify-self:end;margin-inline-end:clamp(60px,9vw,150px)}
+.sc-stack{position:relative;width:100%;aspect-ratio:503/1046;perspective:1700px;perspective-origin:50% 40%}
+.sc-card{position:absolute;inset:0;display:block;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 60%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s ease,filter .5s ease;will-change:transform}
+.sc-card img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none;pointer-events:none}
+.sc-card:focus-visible{outline:3px solid var(--accent-text);outline-offset:8px;border-radius:40px}
+.sc-foot{margin-inline-end:calc(var(--sc-w) * -.6);display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px}
+.sc-cap{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:15px;line-height:1.35;transition:opacity .3s}
+.sc-cap b{font-weight:650}
+.sc-cap span{font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent-text);white-space:nowrap}
+.sc-cap.is-out{opacity:0}
+.sc-dots{display:flex;gap:6px;flex:none}
+.sc-dots button{position:relative;width:8px;height:8px;padding:0;border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:width .35s,background .35s}
+.sc-dots button::after{content:"";position:absolute;inset:-8px}
+.sc-dots button[aria-current="true"]{width:24px;background:var(--ink)}
+@media (min-width:1100px){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(40px,5vw,96px);min-height:min(92svh,980px)}
+  .hero h1{font-size:clamp(44px,5.6vw,96px)}
+  html[lang="fa"] .hero h1{font-size:clamp(34px,4.4vw,76px)}
+}
+@media (max-width:1099px){
+  .hero{display:flex}
+  .showcase{--sc-w:min(52vw,240px);justify-self:auto;align-self:center;margin:12px auto 8px;transform:translateX(calc(-44px * var(--sx,1)))}
+  html[dir="rtl"] .showcase{--sx:-1}
+}
+@media (prefers-reduced-motion:reduce){.sc-card,.sc-cap,.sc-dots button{transition:none}}
 </style>
 </head>
 <body>
@@ -745,7 +773,7 @@ html[lang="fa"] .sl-t{letter-spacing:0}
 <div class="nav-wrap">
   <nav class="nav" aria-label="Main">
     <a href="#/" data-route="home" class="nav-home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span data-t="nav_home">Home</span></a>
-    <a href="#/work" data-route="work" data-t="nav_work">Work</a>
+    <a href="#/work" data-route="work" data-t="nav_work">Case studies</a>
     <a href="#/gallery" data-route="gallery" data-t="nav_gallery">UI gallery</a>
     <a href="#/about" data-route="about" data-t="nav_about">About</a>
     <span class="sep" aria-hidden="true"></span>
@@ -757,7 +785,7 @@ html[lang="fa"] .sl-t{letter-spacing:0}
 
 <div id="home">
 <header class="hero" id="top">
-  
+  <div class="hero-text">
   <p class="hero-name" data-t="name">Vahid Bazargan</p>
   <div>
     <h1>
@@ -769,11 +797,16 @@ html[lang="fa"] .sl-t{letter-spacing:0}
     </h1>
     <p class="hero-sub" data-t="hero_sub">Senior product designer in fintech and insurtech: conversion, research and design systems.</p>
   </div>
+  </div>
+  <div class="showcase" id="showcase" role="region" aria-roledescription="carousel" aria-label="Selected work">
+    <div class="sc-stack" id="scStack"></div>
+    <div class="sc-foot"><p class="sc-cap" id="scCap" aria-live="polite"></p><div class="sc-dots" id="scDots"></div></div>
+  </div>
 </header>
 
 <main id="main" aria-label="Home">
   <section class="section" id="works" aria-labelledby="works-h">
-    <div class="works-head"><h2 class="section-title" id="works-h" data-t="work_title">Selected work</h2></div>
+    <div class="works-head"><h2 class="section-title" id="works-h" data-t="work_title">Selected case studies</h2></div>
     <div class="works" id="worksWrap">
       <div class="works-list" id="worksList"></div>
       <div class="preview" id="preview" aria-hidden="true"></div>
@@ -850,13 +883,13 @@ html[lang="fa"] .sl-t{letter-spacing:0}
 
   var I18N = {
     en:{
-      skip:"Skip to content", nav_home:"Home", nav_work:"Work", nav_gallery:"UI gallery", nav_exp:"Experience", nav_about:"About", tools_title:"Tools I use", tools_hint:"The tools I reach for every day.", earlier_title:"Earlier work: crypto and payments",gal_azki:"Azki: recent designs", close:"Close", nav_resume:"Resume",
+      skip:"Skip to content", nav_home:"Home", nav_work:"Case studies",cases_title:"Case studies", nav_gallery:"UI gallery", nav_exp:"Experience", nav_about:"About", tools_title:"Tools I use", tools_hint:"The tools I reach for every day.", earlier_title:"Earlier work: crypto and payments",gal_azki:"Azki: recent designs", close:"Close", nav_resume:"Resume",
       name:"Vahid Bazargan",
       hero_lead:"I design complex products people can",
       words:["understand.","trust.","use.","finish."],
       hero_sr:"I design complex products people can understand, trust, use and finish.",
       hero_sub:"Senior product designer in fintech and insurtech: conversion, research and design systems.",
-      work_title:"Selected work",
+      work_title:"Selected case studies",
       brands_title:"Brands I've worked with", brands_sub:"Banks, insurers, payment and crypto companies, as an employee or a freelancer.", gal_all:"View all screens", work_all:"View all case studies", works_sub:"Case studies from insurance, banking and e-commerce: the problem, the research, and what I designed.", home:"Home", gal_mehr:"Mehr Iran customer club", gallery_title:"UI gallery", gallery_sub:"Selected screens from products I've designed.",
       exp_title:"Experience", exp_role:"Senior Product Designer", exp_org:"Azki.com", exp_when:"Present",
       exp_desc:"Online insurance marketplace. Designing car body insurance purchase funnels.",
@@ -868,13 +901,13 @@ html[lang="fa"] .sl-t{letter-spacing:0}
       outcome:"Add results here: conversion change, completion rate, support volume."
     },
     fa:{
-      skip:"رفتن به محتوا", nav_home:"خانه", nav_work:"نمونه‌کارها", nav_gallery:"گالری UI", nav_exp:"سوابق", nav_about:"درباره‌ی من", tools_title:"ابزارهایی که استفاده می‌کنم", tools_hint:"ابزارهایی که هر روز باهاشون کار می‌کنم.", earlier_title:"کارهای قبلی: کریپتو و پرداخت",gal_azki:"ازکی: طراحی‌های جدید", close:"بستن", nav_resume:"رزومه",
+      skip:"رفتن به محتوا", nav_home:"خانه", nav_work:"کیس‌استادی‌ها",cases_title:"کیس‌استادی‌ها", nav_gallery:"گالری UI", nav_exp:"سوابق", nav_about:"درباره‌ی من", tools_title:"ابزارهایی که استفاده می‌کنم", tools_hint:"ابزارهایی که هر روز باهاشون کار می‌کنم.", earlier_title:"کارهای قبلی: کریپتو و پرداخت",gal_azki:"ازکی: طراحی‌های جدید", close:"بستن", nav_resume:"رزومه",
       name:"وحید بازرگان",
       hero_lead:"من محصولات پیچیده را طوری طراحی می‌کنم که مردم بتوانند",
       words:["بفهمند.","اعتماد کنند.","استفاده کنند.","تمامش کنند."],
       hero_sr:"من محصولات پیچیده را طوری طراحی می‌کنم که مردم بتوانند بفهمند، اعتماد کنند، استفاده کنند و تمامش کنند.",
       hero_sub:"طراح ارشد محصول در فینتک و اینشورتک؛ بهینه‌سازی نرخ تبدیل، تحقیق کاربر و سیستم طراحی.",
-      work_title:"کارهای منتخب",
+      work_title:"کیس‌استادی‌های منتخب",
       brands_title:"برندهایی که با آن‌ها کار کرده‌ام", brands_sub:"بانک، بیمه، پرداخت و کریپتو؛ به‌عنوان کارمند یا فریلنسر.", gal_all:"دیدن همه‌ی صفحه‌ها", work_all:"دیدن همه‌ی کیس‌استادی‌ها", works_sub:"کیس‌استادی‌هایی از بیمه، بانک و فروشگاه آنلاین: مسئله، تحقیق و آنچه طراحی کردم.", home:"صفحه‌ی اصلی", gal_mehr:"باشگاه مشتریان بانک مهر ایران", gallery_title:"گالری رابط کاربری", gallery_sub:"صفحه‌های منتخب از محصولاتی که طراحی کرده‌ام.",
       exp_title:"سوابق کاری", exp_role:"طراح ارشد محصول", exp_org:"ازکی (Azki.com)", exp_when:"تا امروز",
       exp_desc:"بازار آنلاین بیمه؛ طراحی فانل‌های خرید بیمه بدنه خودرو.",
@@ -1007,7 +1040,7 @@ html[lang="fa"] .sl-t{letter-spacing:0}
     lb.hidden = false; lb.scrollTop = 0; document.body.style.overflow = 'hidden'; $('#lbX').focus();
   }
   function openProto(k, label){
-    var o = $('#plb'); o.querySelector('iframe').srcdoc = PROTOS[k]; o.querySelector('iframe').title = label || '';
+    var o = $('#plb'); inlineImgs(PROTOS[k]).then(function(h){ if(!o.hidden) o.querySelector('iframe').srcdoc = h; }); o.querySelector('iframe').title = label || '';
     o.querySelector('.plb-t').textContent = label || ''; o.hidden = false; document.body.style.overflow = 'hidden'; o.querySelector('.plb-x').focus();
   }
   function closeProto(){ var o = $('#plb'); if(o.hidden) return; o.hidden = true; o.querySelector('iframe').srcdoc = ''; document.body.style.overflow = ''; }
@@ -1240,7 +1273,7 @@ html[lang="fa"] .sl-t{letter-spacing:0}
   function renderWorksPage(){
     var el = $('#workspage'), t = I18N[lang];
     el.innerHTML = '<a class="back" href="#/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'+t.home+'</a>'+
-      '<h1>'+t.work_title+'</h1><p class="gal-sub">'+t.works_sub+'</p>'+
+      '<h1>'+t.cases_title+'</h1><p class="gal-sub">'+t.works_sub+'</p>'+
       '<div class="wk-grid">'+PROJECTS.map(function(p){ var d = p[lang];
         return '<a class="wk" href="#/work/'+p.id+'"><div class="wk-thumb'+(p.slide?' r169':'')+'">'+coverHTML(p)+'</div><h2>'+d.title+'</h2><p class="desc">'+d.desc+'</p><p class="meta">'+d.meta+'</p></a>'; }).join('')+'</div>';
   }
@@ -1383,12 +1416,102 @@ html[lang="fa"] .sl-t{letter-spacing:0}
     $('#hero-sr').textContent = t.hero_sr;
     document.title = (lang==="fa" ? "وحید بازرگان — طراح محصول" : "Vahid Bazargan — Product designer");
   }
+
+  /* hero showcase */
+  var SC = [
+    {img:'img/sc_track.webp', href:'#/work/inspection', en:['Inspection after payment','+17% purchases'], fa:['کارشناسی بعد از پرداخت','۱۷٪ خرید بیشتر']},
+    {img:'img/sc_river_ph.webp', href:'#/work/riverpay', en:['RiverPay','874 merchants'], fa:['RiverPay','۸۷۴ فروشنده']},
+    {img:'img/sc_compare.webp', gv:'az_compare', en:['Body insurance comparison','+16% conversion'], fa:['مقایسه‌ی بیمه بدنه','۱۶٪ نرخ تبدیل بیشتر']},
+    {img:'img/sc_hippo_ph.webp', href:'#/work/hippo', en:['Hippo Wallet','200K+ users'], fa:['کیف پول هیپو','۲۰۰ هزار+ کاربر']},
+    {img:'img/sc_mehr.webp', href:'#/work/mehr-club', en:['Mehr Iran customer club','Banking'], fa:['باشگاه مشتریان مهر ایران','بانکداری']},
+    {img:'img/sc_cover.webp', gv:'az_cover', en:['Add-on coverages','Azki'], fa:['پوشش‌های تکمیلی','ازکی']},
+    {img:'img/sc_edit.webp', gv:'az_edit', en:['Edit policy details','Azki'], fa:['ویرایش اطلاعات بیمه‌نامه','ازکی']}
+  ];
+  var scOrder = [], scCards = [], scTimer = null, scBusy = false, scHover = false, scVisible = true, scDelay = 3600;
+  function scDepth(){
+    var dir = document.documentElement.dir === 'rtl' ? -1 : 1, n = scOrder.length;
+    scOrder.forEach(function(ci, d){
+      var c = scCards[ci];
+      c.style.zIndex = String(20 - d);
+      c.style.opacity = d > 2 ? '0' : '1';
+      c.style.transform = scT(d, dir);
+      c.style.filter = 'drop-shadow(0 ' + (34 - d * 8) + 'px ' + (34 - d * 6) + 'px rgba(4,10,31,' + (.26 - d * .05) + ')) brightness(' + (1 - d * .06) + ')';
+      c.classList.toggle('is-top', d === 0);
+      c.tabIndex = d === 0 ? 0 : -1;
+      c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+    });
+    scCaption();
+  }
+  function scT(d, dir){
+    return 'translate3d(' + (dir * d * 28) + '%,' + (d * -2) + '%,' + (d * -140) + 'px) rotateY(' + (dir * (-18 - d * 4)) + 'deg) rotateX(4deg) rotateZ(' + (dir * d * 2) + 'deg)';
+  }
+  function scCaption(){
+    var cap = $('#scCap'); if(!cap || !scOrder.length) return;
+    var it = SC[scOrder[0]], t = it[lang] || it.en;
+    cap.innerHTML = '<b>' + t[0] + '</b><span>' + t[1] + '</span>';
+    scCards.forEach(function(c, i){ c.setAttribute('aria-label', (SC[i][lang] || SC[i].en).join(' · ')); });
+    $$('#scDots button').forEach(function(b, i){ b.setAttribute('aria-current', i === scOrder[0] ? 'true' : 'false'); b.setAttribute('aria-label', (SC[i][lang] || SC[i].en)[0]); });
+  }
+  function scNext(){
+    if(scBusy || scOrder.length < 2) return;
+    var top = scCards[scOrder[0]], dir = document.documentElement.dir === 'rtl' ? -1 : 1;
+    var cap = $('#scCap');
+    if(reduced || !top.animate){ scOrder.push(scOrder.shift()); scDepth(); return; }
+    scBusy = true; cap.classList.add('is-out');
+    var from = top.style.transform;
+    var a = top.animate([{transform:from, opacity:1},{transform:'translate3d(' + (dir * -150) + '%,4%,120px) rotateY(' + (dir * 62) + 'deg) rotateX(4deg) rotateZ(' + (dir * -8) + 'deg)', opacity:0}], {duration:620, easing:'cubic-bezier(.55,0,.75,.35)', fill:'forwards'});
+    setTimeout(function(){ scOrder.push(scOrder.shift()); scDepth(); top.style.zIndex = '30'; cap.classList.remove('is-out'); }, 200);
+    a.onfinish = function(){
+      top.style.transition = 'none';
+      a.cancel();
+      scDepth();
+      void top.offsetWidth;
+      top.style.transition = '';
+      scBusy = false;
+    };
+  }
+  function scGo(i){
+    if(scBusy || scOrder[0] === i) return;
+    while(scOrder[0] !== i) scOrder.push(scOrder.shift());
+    scDepth(); scRestart();
+  }
+  function scRestart(){
+    clearInterval(scTimer); scTimer = null;
+    if(reduced || scHover || !scVisible || document.hidden) return;
+    scTimer = setInterval(scNext, scDelay);
+  }
+  function scOpen(i){
+    var it = SC[i];
+    if(it.gv && typeof openGv === 'function') openGv(it.gv);
+    else if(it.href) location.hash = it.href;
+  }
+  function buildShowcase(){
+    var st = $('#scStack'), dots = $('#scDots'); if(!st) return;
+    st.innerHTML = ''; scCards = []; scOrder = [];
+    SC.forEach(function(it, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'sc-card';
+      b.innerHTML = '<img alt="" src="' + it.img + '" decoding="async" draggable="false">';
+      b.addEventListener('click', function(){ if(scOrder[0] === i) scOpen(i); else scGo(i); });
+      st.appendChild(b); scCards.push(b); scOrder.push(i);
+    });
+    dots.innerHTML = SC.map(function(){ return '<button type="button"></button>'; }).join('');
+    $$('button', dots).forEach(function(b, i){ b.addEventListener('click', function(){ scGo(i); }); });
+    var box = $('#showcase');
+    box.addEventListener('mouseenter', function(){ scHover = true; scRestart(); });
+    box.addEventListener('mouseleave', function(){ scHover = false; scRestart(); });
+    box.addEventListener('focusin', function(){ scHover = true; scRestart(); });
+    box.addEventListener('focusout', function(){ scHover = false; scRestart(); });
+    document.addEventListener('visibilitychange', scRestart);
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ scVisible = e.isIntersecting; scRestart(); }); }, {threshold:.25}).observe(box); }
+    scDepth(); scRestart();
+  }
   function setLang(l){
     lang = l;
     var root = document.documentElement;
     root.lang = l; root.dir = (l==="fa" ? "rtl" : "ltr");
     $$('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed', b.dataset.lang===l ? "true":"false")});
-    applyText(); buildWorks(); buildJobs(); buildEarlier(); buildRotor(); hxSync(); hideLine();
+    applyText(); buildWorks(); buildJobs(); buildEarlier(); buildRotor(); hxSync(); hideLine(); if(scCards.length) scDepth();
     if(currentCase()) renderCase(currentCase());
     if(isAbout()) renderAbout();
   }
@@ -1672,14 +1795,37 @@ html[lang="fa"] .sl-t{letter-spacing:0}
     window._storyLoadDone = function(){ if(!ld || ld.classList.contains('done')) return; ld.classList.add('done'); setTimeout(function(){ if(ld && ld.parentNode) ld.parentNode.removeChild(ld); }, 600); };
     clearTimeout(window._storyLoadT); window._storyLoadT = setTimeout(window._storyLoadDone, 15000);
     var key = (lang === 'fa' && STORIES[p.embed + '@fa']) ? p.embed + '@fa' : p.embed;
+    var tok = window._storyTok = (window._storyTok || 0) + 1;
     var h = STORIES[key].replace(/\{\{IMG:([\w-]+)\}\}/g, function(m, k){ return IMGS[k] || ''; });
     if(h.indexOf('"__PROTOS__"') > -1){
       var pm = {}; (p.sections || []).forEach(function(sec){ if(sec.proto && PROTOS[sec.proto]) pm[sec.proto] = PROTOS[sec.proto]; });
       var js = JSON.stringify(pm).replace(/<\//g, '<\\/');
       h = h.replace('"__PROTOS__"', function(){ return js; });
     }
-    var fr = c.querySelector('iframe'); fr.srcdoc = h;
-    window._storyFrame = fr;
+    inlineImgs(h).then(function(out){
+      if(tok !== window._storyTok) return;
+      var fr = c.querySelector('iframe'); if(!fr) return;
+      fr.srcdoc = out; window._storyFrame = fr;
+    });
+  }
+  function inlineImgs(h){
+    var found = {};
+    h.replace(/(?:\.\/)?(?:img|g)\/[\w-]+\.(?:webp|png|jpe?g|gif)/g, function(m){ found[m] = 1; return m; });
+    var list = Object.keys(found);
+    return Promise.all(list.map(function(u){ return storyImg(u).then(function(d){ found[u] = d; }); })).then(function(){
+      return list.length ? h.replace(/(?:\.\/)?(?:img|g)\/[\w-]+\.(?:webp|png|jpe?g|gif)/g, function(m){ return found[m] || m; }) : h;
+    });
+  }
+  /* story pages run in a sandboxed frame with no origin of their own, so they get their images inline */
+  var _sImg = {};
+  function storyImg(u){
+    if(!u || /^data:/.test(u)) return Promise.resolve(u);
+    if(_sImg[u]) return _sImg[u];
+    var abs = new URL(u, location.href).href;
+    _sImg[u] = fetch(u).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){
+      return new Promise(function(res){ var fr = new FileReader(); fr.onload = function(){ res(fr.result); }; fr.onerror = function(){ res(abs); }; fr.readAsDataURL(b); });
+    }).catch(function(){ return abs; });
+    return _sImg[u];
   }
   window.addEventListener('message', function(e){
     var fr = window._storyFrame;
@@ -1994,7 +2140,7 @@ html[lang="fa"] .sl-t{letter-spacing:0}
   })();
 
   /* ---------- init ---------- */
-  initContact(); initLb(); buildBrands(); setTimeout(rvScan, 0); applyText(); buildWorks(); buildJobs(); buildGallery(); buildEarlier(); buildRotor(); setupHx(); route(); buildToolsRow(); scrollMarquee($('.marquee'), $('.marquee-track'), 0.55); scrollMarquee($('.tools-mq'), $('.tools-track'), 0.65);
+  initContact(); initLb(); buildBrands(); setTimeout(rvScan, 0); applyText(); buildWorks(); buildJobs(); buildGallery(); buildEarlier(); buildRotor(); setupHx(); buildShowcase(); route(); buildToolsRow(); scrollMarquee($('.marquee'), $('.marquee-track'), 0.55); scrollMarquee($('.tools-mq'), $('.tools-track'), 0.65);
 })();
 </script>
 </body>
